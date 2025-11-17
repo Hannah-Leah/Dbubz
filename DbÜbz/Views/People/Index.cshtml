@@ -1,0 +1,59 @@
+﻿@model IEnumerable<DbUbz.Models.Person>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1>Index</h1>
+
+<p>
+    <a asp-action="Create">Create New</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.PerVorname)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.PerNachname)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.PerGebDatum)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.PerEmail)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.PerRolFkNavigation)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.PerVorname)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.PerNachname)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.PerGebDatum)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.PerEmail)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.PerRolFkNavigation.RollTitel)
+            </td>
+            <td>
+                <a asp-action="Edit" asp-route-id="@item.PerIdPk">Edit</a> |
+                <a asp-action="Details" asp-route-id="@item.PerIdPk">Details</a> |
+                <a asp-action="Delete" asp-route-id="@item.PerIdPk">Delete</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>

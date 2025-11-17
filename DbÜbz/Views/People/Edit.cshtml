@@ -1,0 +1,54 @@
+﻿@model DbUbz.Models.Person
+
+@{
+    ViewData["Title"] = "Edit";
+}
+
+<h1>Edit</h1>
+
+<h4>Person</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Edit">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <input type="hidden" asp-for="PerIdPk" />
+            <div class="form-group">
+                <label asp-for="PerVorname" class="control-label"></label>
+                <input asp-for="PerVorname" class="form-control" />
+                <span asp-validation-for="PerVorname" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="PerNachname" class="control-label"></label>
+                <input asp-for="PerNachname" class="form-control" />
+                <span asp-validation-for="PerNachname" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="PerGebDatum" class="control-label"></label>
+                <input asp-for="PerGebDatum" class="form-control" />
+                <span asp-validation-for="PerGebDatum" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="PerEmail" class="control-label"></label>
+                <input asp-for="PerEmail" class="form-control" />
+                <span asp-validation-for="PerEmail" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="PerRolFk" class="control-label"></label>
+                <select asp-for="PerRolFk" class="form-control" asp-items="ViewBag.PerRolFk"></select>
+                <span asp-validation-for="PerRolFk" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Save" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-action="Index">Back to List</a>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}
